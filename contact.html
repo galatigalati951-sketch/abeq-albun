@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معنا | عبق البن</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="شعار محمصة عبق البن">
+        <span>عبق البن</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        القائمة
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="التنقل الرئيسي">
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="menu.html">القائمة</a></li>
+          <li><a href="story.html">قصتنا</a></li>
+          <li><a href="contact.html" aria-current="page">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <h1>تواصل معنا</h1>
+    <p class="lead">للطلبات الخاصة أو الاستفسارات، اكتب رسالتك أدناه.</p>
+
+    <form id="contact-form" class="contact-form" action="thanks.html" method="get" novalidate>
+      <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+
+      <div class="form-group">
+        <label for="name">الاسم</label>
+        <input id="name" name="name" type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">الرسالة</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>عبق البن — جميع الحقوق محفوظة.</p>
+      <p><a href="index.html">العودة للرئيسية</a></p>
+    </div>
+  </footer>
+</body>
+</html>

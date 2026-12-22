@@ -293,4 +293,23 @@ img {
     grid-template-columns: 1fr;
   }
 }
+.hours-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.15rem 1.35rem;
+  margin-block: 1.25rem;
+  max-width: 560px;
+}
+
+.hours-box h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.hours-box ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  color: var(--muted);
+}
 

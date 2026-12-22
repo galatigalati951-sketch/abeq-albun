@@ -14,14 +14,6 @@
         <img src="images/logo.png" alt="شعار محمصة عبق البن">
         <span>عبق البن</span>
       </a>
-      <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
-          داكن
-        </button>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-          القائمة
-        </button>
-      </div>
       <nav id="main-nav" class="main-nav" aria-label="التنقل الرئيسي">
         <ul>
           <li><a href="index.html">الرئيسية</a></li>
@@ -30,6 +22,14 @@
           <li><a href="contact.html" aria-current="page">تواصل معنا</a></li>
         </ul>
       </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          داكن
+        </button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          القائمة
+        </button>
+      </div>
     </div>
   </header>
 
@@ -37,35 +37,37 @@
     <h1>تواصل معنا</h1>
     <p class="lead">للاستفسارات أو الملاحظات، اكتب رسالتك أدناه.</p>
 
-    <section class="hours-box" aria-label="العنوان وساعات العمل">
-      <h2>العنوان وساعات العمل</h2>
-      <address>النصيرات — مقابل هايبر مول</address>
-      <ul>
-        <li>السبت – الخميس: 8:00 ص – 10:00 م</li>
-        <li>الجمعة: 2:00 م – 11:00 م</li>
-      </ul>
-    </section>
+    <div class="contact-grid">
+      <section class="hours-box" aria-label="العنوان وساعات العمل">
+        <h2>العنوان وساعات العمل</h2>
+        <address>النصيرات — مقابل هايبر مول</address>
+        <ul>
+          <li>السبت – الخميس: 8:00 ص – 10:00 م</li>
+          <li>الجمعة: 2:00 م – 11:00 م</li>
+        </ul>
+      </section>
 
-    <form id="contact-form" class="contact-form" action="thanks.html" method="get" novalidate>
-      <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
+      <form id="contact-form" class="contact-form" action="thanks.html" method="get" novalidate>
+        <div id="form-error" class="form-error" role="alert" aria-live="polite"></div>
 
-      <div class="form-group">
-        <label for="name">الاسم</label>
-        <input id="name" name="name" type="text" required>
-      </div>
+        <div class="form-group">
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" required>
+        </div>
 
-      <div class="form-group">
-        <label for="email">البريد الإلكتروني</label>
-        <input id="email" name="email" type="email" dir="ltr" required>
-      </div>
+        <div class="form-group">
+          <label for="email">البريد الإلكتروني</label>
+          <input id="email" name="email" type="email" dir="ltr" required>
+        </div>
 
-      <div class="form-group">
-        <label for="message">الرسالة</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
-      </div>
+        <div class="form-group">
+          <label for="message">الرسالة</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
 
-      <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
-    </form>
+        <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+      </form>
+    </div>
   </main>
 
   <footer class="site-footer">

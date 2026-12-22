@@ -92,6 +92,7 @@ img {
 
 .header-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
 }
 
@@ -244,13 +245,19 @@ img {
   color: var(--primary);
 }
 
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 20px;
+}
+
 .hours-box {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px 22px;
-  margin: 20px 0;
-  max-width: 560px;
 }
 
 .hours-box h2 {
@@ -271,7 +278,6 @@ img {
 }
 
 .contact-form {
-  max-width: 560px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -321,16 +327,21 @@ img {
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
-  margin-top: 45px;
+  margin-top: 48px;
 }
 
 .footer-inner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 20px 0;
   flex-wrap: wrap;
   color: var(--muted);
+}
+
+.footer-inner p {
+  margin: 0;
 }
 
 .footer-inner a {
@@ -353,6 +364,7 @@ textarea:focus-visible {
   .main-nav {
     display: block;
     width: auto;
+    margin-inline-start: auto;
   }
 
   .main-nav ul {
@@ -362,7 +374,8 @@ textarea:focus-visible {
   }
 
   .hero-grid,
-  .story-grid {
+  .story-grid,
+  .contact-grid {
     grid-template-columns: 1fr 1fr;
   }
 

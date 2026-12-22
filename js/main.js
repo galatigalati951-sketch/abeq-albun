@@ -1,114 +1,93 @@
-const THEME_KEY = "theme";
-const root = document.documentElement;
-const themeToggle = document.getElementById("theme-toggle");
+const themeBtn = document.getElementById("theme-toggle");
+const savedTheme = localStorage.getItem("theme");
 
-const applyTheme = (theme) => {
-  root.setAttribute("data-theme", theme);
-  if (themeToggle) {
-    const isDark = theme === "dark";
-    themeToggle.setAttribute("aria-pressed", String(isDark));
-    themeToggle.textContent = isDark ? "فاتح" : "داكن";
+function setTheme(mode) {
+  document.documentElement.setAttribute("data-theme", mode);
+  if (themeBtn) {
+    themeBtn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    themeBtn.textContent = mode === "dark" ? "فاتح" : "داكن";
   }
-};
+}
 
-const savedTheme = localStorage.getItem(THEME_KEY);
 if (savedTheme === "dark" || savedTheme === "light") {
-  applyTheme(savedTheme);
-} else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-  applyTheme("dark");
+  setTheme(savedTheme);
+} else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+  setTheme("dark");
 } else {
-  applyTheme("light");
+  setTheme("light");
 }
 
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const currentTheme = root.getAttribute("data-theme");
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-    applyTheme(nextTheme);
-    localStorage.setItem(THEME_KEY, nextTheme);
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    setTheme(next);
+    localStorage.setItem("theme", next);
   });
 }
 
-const menuToggle = document.getElementById("menu-toggle");
-const mainNav = document.getElementById("main-nav");
+const menuBtn = document.getElementById("menu-toggle");
+const nav = document.getElementById("main-nav");
 
-const setMenuOpen = (isOpen) => {
-  if (!menuToggle || !mainNav) return;
-  mainNav.classList.toggle("open", isOpen);
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-};
-
-if (menuToggle && mainNav) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = !mainNav.classList.contains("open");
-    setMenuOpen(isOpen);
+if (menuBtn && nav) {
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
   });
 
-  mainNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      setMenuOpen(false);
+  nav.querySelectorAll("a").forEach((a) => {
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
     });
   });
 
-  document.addEventListener("click", (event) => {
-    if (!mainNav.classList.contains("open")) return;
-    if (!event.target.closest("#main-nav") && !event.target.closest("#menu-toggle")) {
-      setMenuOpen(false);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && mainNav.classList.contains("open")) {
-      setMenuOpen(false);
-      menuToggle.focus();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.focus();
     }
   });
 }
 
-const contactForm = document.getElementById("contact-form");
-if (contactForm) {
-  const errorBox = document.getElementById("form-error");
+const form = document.getElementById("contact-form");
+if (form) {
+  const err = document.getElementById("form-error");
   const nameInput = document.getElementById("name");
   const emailInput = document.getElementById("email");
-  const messageInput = document.getElementById("message");
+  const msgInput = document.getElementById("message");
 
-  const showError = (message, targetInput) => {
-    if (errorBox) {
-      errorBox.textContent = message;
-      errorBox.classList.add("show");
-    }
-    if (targetInput) {
-      targetInput.focus();
-    }
-  };
+  form.addEventListener("submit", (e) => {
+    const name = nameInput ? nameInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim() : "";
+    const msg = msgInput ? msgInput.value.trim() : "";
 
-  contactForm.addEventListener("submit", (event) => {
-    const nameValue = nameInput ? nameInput.value.trim() : "";
-    const emailValue = emailInput ? emailInput.value.trim() : "";
-    const messageValue = messageInput ? messageInput.value.trim() : "";
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!nameValue) {
-      event.preventDefault();
-      showError("يرجى إدخال الاسم.", nameInput);
+    if (!name) {
+      e.preventDefault();
+      err.textContent = "يرجى إدخال الاسم.";
+      err.classList.add("show");
+      nameInput.focus();
       return;
     }
 
-    if (!emailValue || !emailPattern.test(emailValue)) {
-      event.preventDefault();
-      showError("يرجى إدخال بريد إلكتروني صحيح.", emailInput);
+    if (!email || !email.includes("@") || !email.includes(".")) {
+      e.preventDefault();
+      err.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+      err.classList.add("show");
+      emailInput.focus();
       return;
     }
 
-    if (!messageValue) {
-      event.preventDefault();
-      showError("يرجى كتابة الرسالة قبل الإرسال.", messageInput);
+    if (!msg) {
+      e.preventDefault();
+      err.textContent = "يرجى كتابة الرسالة قبل الإرسال.";
+      err.classList.add("show");
+      msgInput.focus();
       return;
     }
 
-    if (errorBox) {
-      errorBox.textContent = "";
-      errorBox.classList.remove("show");
-    }
+    err.textContent = "";
+    err.classList.remove("show");
   });
 }
